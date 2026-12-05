@@ -3,7 +3,169 @@
 
 # MONSTER MAYHEM
 
-### Multiplayer Turn-Based Strategy Game
+### Mult
+# Monster Mayhem
+
+A multiplayer, turn-based strategy game where players deploy monsters, battle opponents and compete to become the last surviving player.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U["👤 Players"] --> F
+
+    subgraph FRONTEND["01 — Frontend"]
+        F["Web Application"]
+        F --> HTML["HTML — Structure"]
+        F --> CSS["CSS — Styling"]
+        F --> JS["JavaScript — Interaction"]
+        HTML --> UI["Game Interface"]
+        CSS --> UI
+        JS --> UI
+    end
+
+    UI <-->|HTTP / JSON| API
+
+    subgraph BACKEND["02 — Backend"]
+        API["REST API"]
+        API --> C["Java Controllers"]
+        C --> S["Spring Boot Services"]
+        S --> AUTH["Authentication & Roles"]
+        S --> GAME["Game Engine"]
+        S --> VALID["Move Validation"]
+        GAME --> BATTLE["Battle System"]
+        GAME --> TURN["Turn Management"]
+        GAME --> BOARD["Board Management"]
+        S --> R["Repository Layer"]
+    end
+
+    R <-->|SQL / JPA| DB
+
+    subgraph DATABASE["03 — Database"]
+        DB[("MySQL Database")]
+        DB --> T1["Users"]
+        DB --> T2["Games"]
+        DB --> T3["Game Players"]
+        DB --> T4["Monster Pieces"]
+        DB --> T5["Move History"]
+        DB --> T6["Statistics"]
+    end
+
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef user fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class F,HTML,CSS,JS,UI frontend
+    class API,C,S,AUTH,GAME,VALID,BATTLE,TURN,BOARD,R backend
+    class DB,T1,T2,T3,T4,T5,T6 database
+    class U user
+```
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Java, Spring Boot |
+| Communication | REST API, JSON |
+| Database | MySQL |
+| Security | Spring Security, JWT |
+| System Design | UML, Mermaid |
+| Testing | JUnit, Postman |
+| Version Control | Git & GitHub |
+
+## Game Logic
+
+```mermaid
+flowchart LR
+    A["Player Login"] --> B["Create or Join Game"]
+    B --> C["10 × 10 Game Board"]
+    C --> D["Deploy Monster"]
+    D --> E["Request Move"]
+    E --> F{"Legal Move?"}
+    F -->|No| E
+    F -->|Yes| G["Resolve Battle"]
+    G --> H["Save Game State"]
+    H --> I{"Winner?"}
+    I -->|No| J["Next Turn / Round"]
+    J --> D
+    I -->|Yes| K["Game Finished"]
+```
+
+## Monster Battle System
+
+```mermaid
+flowchart LR
+    V["🧛 Vampire"] -->|Defeats| W["🐺 Werewolf"]
+    W -->|Defeats| G["👻 Ghost"]
+    G -->|Defeats| V
+
+    classDef vampire fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef werewolf fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef ghost fill:#e0e7ff,stroke:#6366f1,color:#312e81
+
+    class V vampire
+    class W werewolf
+    class G ghost
+```
+
+## User Roles
+
+| Feature | Free | Paid | Moderator |
+|---|:---:|:---:|:---:|
+| Public Games | Yes | Yes | Yes |
+| Two-Player Games | Yes | Yes | Yes |
+| Three/Four-Player Games | No | Yes | Yes |
+| Private Games | No | Yes | Yes |
+| Unlimited Active Games | No | Yes | Yes |
+| User Management | No | No | Yes |
+
+## Development Roadmap
+
+- [ ] Step 1 — Requirements and repository setup
+- [ ] Step 2 — UML and object-oriented design
+- [ ] Step 3 — MySQL database architecture
+- [ ] Step 4 — Java backend and REST API
+- [ ] Step 5 — Frontend and game interface
+- [ ] Step 6 — Additional features and testing
+- [ ] Step 7 — Documentation and final review
+
+## Project Structure
+
+```text
+monster-mayhem/
+│
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   ├── js/
+│   └── assets/
+│
+├── backend/
+│   └── src/main/java/
+│       ├── controller/
+│       ├── service/
+│       ├── model/
+│       ├── repository/
+│       └── security/
+│
+├── database/
+│   ├── migrations/
+│   └── seeds/
+│
+├── docs/
+│   ├── uml/
+│   └── architecture/
+│
+├── tests/
+└── README.md
+```
+
+## Project Status
+
+Under development — System Analysis & Design Phase.
+player Turn-Based Strategy Game
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
