@@ -1,5 +1,3 @@
-# monster-mayhem
-Object-oriented design of a multiplayer monster battle game using Java, Spring Boot, REST API, MySQL and UML.
 
 <div align="center">
 
@@ -7,19 +5,16 @@ Object-oriented design of a multiplayer monster battle game using Java, Spring B
 
 ### Multiplayer Turn-Based Strategy Game
 
-![Java](https://img.shields.io/badge/Java-Backend-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-Framework-green)
-![HTML](https://img.shields.io/badge/HTML-Frontend-E34F26)
-![CSS](https://img.shields.io/badge/CSS-Design-1572B6)
-![JavaScript](https://img.shields.io/badge/JavaScript-Logic-F7DF1E)
-![MySQL](https://img.shields.io/badge/MySQL-Database-blue)
-![UML](https://img.shields.io/badge/UML-System_Design-purple)
-![Status](https://img.shields.io/badge/Status-Planning-yellow)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-**CCT College Dublin | Year 3 | OOAD CA (60%)**
+![Status](https://img.shields.io/badge/Status-In_Development-orange?style=flat-square)
 
-Lecturer: Sam Weiss  
-Deadline: 18 December 2026
+**Object-Oriented Design · Full-Stack Architecture · REST API**
 
 </div>
 
@@ -27,13 +22,13 @@ Deadline: 18 December 2026
 
 ## 01. Project Overview
 
-Monster Mayhem is a proposed multiplayer strategy game
-where 2–4 players compete using Vampires, Werewolves
-and Ghosts on a 10×10 game board.
+Monster Mayhem is a planned multiplayer strategy game
+where 2–4 players compete on a 10×10 game board using
+Vampires, Werewolves and Ghosts.
 
-The project focuses on Object-Oriented Analysis and
-Design, UML modelling, client-server architecture,
-database design and software engineering principles.
+The project focuses on object-oriented software engineering,
+client-server communication, secure authentication,
+database persistence and server-side game logic.
 
 ---
 
@@ -42,212 +37,156 @@ database design and software engineering principles.
 ```mermaid
 flowchart TD
 
-    USER(["Players / Moderator"])
+    P1["Player 1"] --> UI
+    P2["Player 2"] --> UI
+    P3["Player 3 / 4"] --> UI
 
-    subgraph FRONTEND["01 — FRONTEND"]
-        direction LR
-        HTML["HTML<br/>Page Structure"]
-        CSS["CSS<br/>Visual Design"]
-        JS["JavaScript<br/>User Interaction"]
-
-        HTML --> CSS
-        HTML --> JS
+    subgraph FRONTEND["01 · FRONTEND"]
+        UI["Web Browser"]
+        UI --> HTML["HTML — Structure"]
+        UI --> CSS["CSS — Design"]
+        UI --> JS["JavaScript — Behaviour"]
+        HTML --> BOARD["Game Board & Dashboard"]
+        CSS --> BOARD
+        JS --> BOARD
     end
 
-    USER --> FRONTEND
+    BOARD <-->|"HTTP Requests / JSON"| API
 
-    FRONTEND <-->|"HTTP / JSON"| API["REST API"]
+    subgraph BACKEND["02 · BACKEND — SPRING BOOT"]
+        API["REST API Controller"]
+        API --> AUTH["Authentication Service"]
+        API --> GAME["Game Service"]
+        API --> USER["User Service"]
 
-    subgraph BACKEND["02 — JAVA & SPRING BOOT"]
-        direction TB
+        GAME --> ENGINE["Game Engine"]
+        ENGINE --> RULES["Movement & Battle Rules"]
+        ENGINE --> TURN["Turn Management"]
 
-        CTRL["REST Controller"]
-        AUTH["Authentication & Permissions"]
-        SERVICE["Game Service"]
-        ENGINE["Game Engine"]
-        REPO["Repository Layer"]
-
-        CTRL --> AUTH
-        AUTH --> SERVICE
-        SERVICE --> ENGINE
-        SERVICE --> REPO
+        AUTH --> REPO["Repository Layer"]
+        USER --> REPO
+        RULES --> REPO
+        TURN --> REPO
     end
 
-    API <--> CTRL
-
-    subgraph DATABASE["03 — DATA STORAGE"]
+    subgraph DATABASE["03 · DATABASE"]
         DB[("MySQL Database")]
-        TABLES["Users • Games • Game Players<br/>Pieces • Moves • Statistics"]
-
-        DB --- TABLES
+        DB --- USERS["Users"]
+        DB --- GAMES["Games"]
+        DB --- PIECES["Monster Pieces"]
+        DB --- MOVES["Move History"]
+        DB --- STATS["Statistics"]
+        DB --- GP["Game Players"]
     end
 
-    REPO <-->|"JPA / SQL"| DB
+    REPO <-->|"SQL / JPA"| DB
 
-    style FRONTEND fill:#eff6ff,stroke:#2563eb,color:#1e40af
-    style BACKEND fill:#f0fdf4,stroke:#16a34a,color:#166534
-    style DATABASE fill:#faf5ff,stroke:#9333ea,color:#581c87
+    classDef player fill:#334155,color:#fff,stroke:#64748b
+    classDef front fill:#1d4ed8,color:#fff,stroke:#60a5fa
+    classDef back fill:#166534,color:#fff,stroke:#4ade80
+    classDef data fill:#92400e,color:#fff,stroke:#f59e0b
 
-    classDef client fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef server fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef storage fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef connection fill:#fef3c7,stroke:#d97706,color:#78350f
-
-    class HTML,CSS,JS client
-    class CTRL,AUTH,SERVICE,ENGINE,REPO server
-    class DB,TABLES storage
-    class API connection
+    class P1,P2,P3 player
+    class UI,HTML,CSS,JS,BOARD front
+    class API,AUTH,GAME,USER,ENGINE,RULES,TURN,REPO back
+    class DB,USERS,GAMES,PIECES,MOVES,STATS,GP data
 ```
 
 ---
 
-## 03. Frontend Navigation
-
-```mermaid
-flowchart TD
-
-    HOME["Home Page"] --> LOGIN["Login"]
-    HOME --> REGISTER["Register"]
-
-    LOGIN --> DASH["Player Dashboard"]
-    REGISTER --> LOGIN
-
-    DASH --> CREATE["Create Game"]
-    DASH --> JOIN["Join Game"]
-    DASH --> STATS["Player Statistics"]
-
-    CREATE --> LOBBY["Game Lobby"]
-    JOIN --> LOBBY
-
-    LOBBY --> BOARD["10 × 10 Game Board"]
-
-    BOARD --> TURN["Player Turn"]
-    TURN --> PLACE["Place Monster"]
-    TURN --> MOVE["Move Monster"]
-    TURN --> END["End Turn"]
-
-    PLACE --> BOARD
-    MOVE --> BOARD
-    END --> UPDATE["Refresh Game State"]
-    UPDATE --> BOARD
-
-    DASH --> LOGOUT["Logout"]
-
-    classDef page fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef game fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef action fill:#fef3c7,stroke:#d97706,color:#78350f
-
-    class HOME,LOGIN,REGISTER,DASH,STATS page
-    class CREATE,JOIN,LOBBY,BOARD game
-    class TURN,PLACE,MOVE,END,UPDATE action
-```
-
----
-
-## 04. Technology Stack
+## 03. Technology Stack
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| Frontend | HTML | Page structure |
-| Styling | CSS | Interface and game board |
-| Interaction | JavaScript | User actions and API requests |
+| Frontend | HTML5 | Page structure |
+| Frontend | CSS3 | Layout and visual design |
+| Frontend | JavaScript | User interaction |
 | Backend | Java | Object-oriented game logic |
-| Framework | Spring Boot | Server and REST API |
-| Security | Spring Security / JWT | Authentication and roles |
+| Framework | Spring Boot | Server and application services |
+| Communication | REST API / JSON | Client-server communication |
 | Database | MySQL | Persistent game data |
 | Database Access | Spring Data JPA | Database operations |
-| Migrations | Flyway | Database schema versioning |
-| Design | UML / Draw.io | System modelling |
+| Security | Spring Security | Authentication and authorisation |
 | Testing | JUnit / Postman | Logic and API testing |
-| Version Control | GitHub | Project collaboration |
+| Design | UML / Draw.io | System modelling |
+| Version Control | Git / GitHub | Source code management |
 
 ---
 
-## 05. Client–Server Communication
+## 04. Game Mechanics
 
-```mermaid
-sequenceDiagram
-
-    actor P as Player
-    participant F as Frontend
-    participant A as REST API
-    participant S as Game Service
-    participant D as MySQL
-
-    P->>F: Select and move monster
-    F->>A: POST move request
-    A->>S: Validate request
-
-    S->>D: Read current game state
-    D-->>S: Return game data
-
-    alt Valid move
-        S->>D: Save game state and move history
-        D-->>S: Saved successfully
-        S-->>A: Move accepted
-        A-->>F: HTTP 200
-        F-->>P: Display updated board
-    else Invalid move
-        S-->>A: Reject move
-        A-->>F: HTTP 400 / 403 / 409 / 422
-        F-->>P: Display error message
-    end
-
-    Note over F,D: The server is the single source of truth
-    F->>A: Poll GET /games/id
-    A->>S: Request current state
-    S->>D: Read saved game
-    D-->>S: Game state
-    S-->>A: Game state
-    A-->>F: Updated JSON response
-```
-
----
-
-## 06. Game Engine Design
-
-### Monster Combat Rules
+| Monster | Defeats | Defeated By |
+|---|---|---|
+| Vampire | Werewolf | Ghost |
+| Werewolf | Ghost | Vampire |
+| Ghost | Vampire | Werewolf |
 
 ```mermaid
 flowchart LR
-
-    V["VAMPIRE"]
-    W["WEREWOLF"]
-    G["GHOST"]
-
-    V -->|Defeats| W
-    W -->|Defeats| G
+    V["Vampire"] -->|Defeats| W["Werewolf"]
+    W -->|Defeats| G["Ghost"]
     G -->|Defeats| V
 
-    V -->|Same type| V
-    W -->|Same type| W
-    G -->|Same type| G
-
-    style V fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    style W fill:#fef3c7,stroke:#d97706,color:#78350f
-    style G fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style V fill:#7f1d1d,color:#fff
+    style W fill:#78350f,color:#fff
+    style G fill:#475569,color:#fff
 ```
 
-| Rule | Description |
-|---|---|
-| Board | 10×10 squares |
-| Players | 2–4 players |
-| Placement | One new monster per turn |
-| Spawn position | Player's own board edge |
-| Movement | Horizontal or vertical; diagonal up to two squares |
-| New monster | Cannot move until the next round |
-| Collision | Combat based on monster type |
-| Same monster type | Both monsters removed |
-| Turn order | Fewest monsters first; random tie-break |
-| Elimination | After losing 10 monsters |
-| Winner | Last remaining player |
+### Core Rules
 
-Monsters may move over friendly monsters but cannot
-move over an opposing player's monsters.
+- 10×10 game board.
+- Between 2 and 4 players.
+- One monster placement per turn.
+- Newly placed monsters cannot move until the next round.
+- Horizontal and vertical movement across the board.
+- Diagonal movement limited to two squares.
+- Enemy monsters cannot be passed through.
+- Identical monster types remove each other in combat.
+- Players are eliminated after losing 10 monsters.
+- The last remaining player wins.
 
 ---
 
-## 07. Object-Oriented Class Design
+## 05. Application Workflow
+
+```mermaid
+flowchart TD
+    START([Start]) --> LOGIN["Register / Login"]
+    LOGIN --> DASH["Player Dashboard"]
+    DASH --> CHOICE{"Create or Join?"}
+    CHOICE --> CREATE["Create Game"]
+    CHOICE --> JOIN["Join Existing Game"]
+
+    CREATE --> LOBBY["Game Lobby"]
+    JOIN --> LOBBY
+    LOBBY --> ROUND["Start Round"]
+    ROUND --> TURN["Player Turn"]
+    TURN --> PLACE["Place Monster — Optional"]
+    PLACE --> MOVE["Move Existing Monsters"]
+    MOVE --> VALID{"Valid Action?"}
+
+    VALID -->|No| ERROR["Reject Action"]
+    ERROR --> MOVE
+
+    VALID -->|Yes| COMBAT["Resolve Battle If Required"]
+    COMBAT --> SAVE["Update Database"]
+    SAVE --> WIN{"Game Finished?"}
+
+    WIN -->|Yes| RESULT["Winner & Statistics"]
+    RESULT --> END([End])
+
+    WIN -->|No| NEXT{"Round Complete?"}
+    NEXT -->|No| TURN
+    NEXT -->|Yes| ROUND
+
+    style START fill:#166534,color:#fff
+    style END fill:#166534,color:#fff
+    style ERROR fill:#991b1b,color:#fff
+```
+
+---
+
+## 06. Object-Oriented Class Design
 
 ```mermaid
 classDiagram
@@ -257,41 +196,37 @@ classDiagram
         -String username
         -String passwordHash
         -Role role
-        +login()
-        +logout()
     }
 
     class Game {
         -Long id
-        -String status
+        -GameStatus status
         -int currentRound
         +startGame()
-        +calculateTurnOrder()
         +endGame()
-    }
-
-    class Board {
-        -int rows
-        -int columns
-        +validatePosition()
     }
 
     class Player {
         -Long id
-        -int monstersLost
+        -int removedMonsters
         +placeMonster()
         +moveMonster()
-        +endTurn()
+    }
+
+    class Board {
+        -int width
+        -int height
+        +validatePosition()
     }
 
     class Monster {
         <<abstract>>
         -Long id
-        -int row
-        -int column
+        -int x
+        -int y
         -boolean canMove
         +move()
-        +getType()
+        +resolveCombat()
     }
 
     class Vampire
@@ -300,157 +235,225 @@ classDiagram
 
     class Move {
         -Long id
-        -int fromRow
-        -int fromColumn
-        -int toRow
-        -int toColumn
-    }
-
-    class GameService {
-        +validateMove()
-        +resolveCombat()
-        +checkWinner()
+        -int fromX
+        -int fromY
+        -int toX
+        -int toY
     }
 
     Monster <|-- Vampire
     Monster <|-- Werewolf
     Monster <|-- Ghost
 
-    Game "1" *-- "1" Board
-    Game "1" *-- "2..4" Player
     User "1" -- "0..*" Player
-    Player "1" *-- "0..*" Monster
+    Game "1" *-- "2..4" Player
+    Game "1" *-- "1" Board
+    Player "1" -- "0..*" Monster
+    Board "1" -- "0..*" Monster
     Game "1" *-- "0..*" Move
-
-    GameService ..> Game
-    GameService ..> Monster
 ```
+
+### OOP Principles
+
+| Principle | Application |
+|---|---|
+| Encapsulation | Private attributes and controlled methods |
+| Inheritance | Vampire, Werewolf and Ghost extend Monster |
+| Abstraction | Abstract Monster base class |
+| Polymorphism | Different monster combat behaviours |
+| Composition | Game contains its Board |
+| Association | Players control monster pieces |
 
 ---
 
-## 08. Database Architecture
+## 07. Database Architecture
 
 ```mermaid
 erDiagram
 
     USERS ||--o{ GAME_PLAYERS : participates
-    GAMES ||--|{ GAME_PLAYERS : contains
+    GAMES ||--o{ GAME_PLAYERS : contains
     GAME_PLAYERS ||--o{ PIECES : owns
     GAMES ||--o{ MOVES : records
-    PIECES ||--o{ MOVES : referenced_by
-    USERS ||--|| STATISTICS : has
+    USERS ||--o| STATISTICS : has
+    PIECES ||--o{ MOVES : performs
 
     USERS {
-        int user_id PK
-        string username
-        string password_hash
-        string role
-        boolean suspended
+        bigint id PK
+        varchar username
+        varchar password_hash
+        varchar role
     }
 
     GAMES {
-        int game_id PK
-        string status
+        bigint id PK
+        varchar status
         int current_round
-        int current_player_id FK
-        int winner_id FK
-        boolean private_game
+        json turn_order
+        bigint current_player_id FK
+        bigint winner_id FK
     }
 
     GAME_PLAYERS {
-        int game_player_id PK
-        int game_id FK
-        int user_id FK
-        int board_side
-        int turn_position
-        int monsters_lost
+        bigint id PK
+        bigint game_id FK
+        bigint user_id FK
+        int removed_monsters
+        varchar board_side
     }
 
     PIECES {
-        int piece_id PK
-        int game_player_id FK
-        string monster_type
-        int row_position
-        int column_position
+        bigint id PK
+        bigint player_id FK
+        varchar monster_type
+        int position_x
+        int position_y
         boolean can_move
         boolean removed
     }
 
     MOVES {
-        int move_id PK
-        int game_id FK
-        int piece_id FK
-        string action_type
-        int from_row
-        int from_column
-        int to_row
-        int to_column
-        int round_number
-        datetime timestamp
+        bigint id PK
+        bigint game_id FK
+        bigint piece_id FK
+        varchar action_type
+        int from_x
+        int from_y
+        int to_x
+        int to_y
+        datetime created_at
     }
 
     STATISTICS {
-        int statistic_id PK
-        int user_id FK
+        bigint id PK
+        bigint user_id FK
         int games_played
         int wins
         int losses
     }
 ```
 
-The database must preserve game state after a server
-restart and retain move history for game review.
-
-Database migrations and seed users for all three
-roles will be included in the proposed design.
+Database migrations and seed data will be used to
+initialise the database and create test users.
 
 ---
 
-## 09. Role-Based Access Control
+## 08. Frontend Wireframe
 
-| Feature | Free | Paid | Moderator |
-|---|:---:|:---:|:---:|
-| Register and login | Yes | Yes | Yes |
-| View own statistics | Yes | Yes | Yes |
-| Join public games | Yes | Yes | Yes |
-| Create 2-player games | Yes | Yes | Yes |
-| Create 3–4-player games | No | Yes | Yes |
-| Create private games | No | Yes | Yes |
-| Maximum active games | 2 | Unlimited | Unlimited |
-| View any game | No | No | Yes |
-| End games early | No | No | Yes |
-| Suspend users | No | No | Yes |
-| Change user roles | No | No | Yes |
-
-All permissions must be enforced by the backend.
+```text
++-------------------------------------------------------+
+| MONSTER MAYHEM            Profile | Stats | Logout    |
++-------------------------------------------------------+
+| ROUND: 03              CURRENT TURN: Player 1         |
++--------------------------------------+----------------+
+|       10 x 10 GAME BOARD             | MONSTER PANEL  |
+|                                      |                |
+|  . . . . . . . . . .                 | [V] Vampire    |
+|  . V . . . . . . . .                 | [W] Werewolf   |
+|  . . . . . G . . . .                 | [G] Ghost      |
+|  . . . . . . . . . .                 |                |
+|  . . W . . . . . . .                 | [Place Monster]|
+|  . . . . . . . . . .                 |                |
+|  . . . . . . . . . .                 | PLAYER STATUS  |
+|  . . . . . . W . . .                 | Player 1: 2    |
+|  . . . . . . . . . .                 | Player 2: 3    |
+|  . . . . . . . . . .                 |                |
+|                                      | [End Turn]     |
++--------------------------------------+----------------+
+| MOVE HISTORY: Vampire moved from A1 to A3             |
++-------------------------------------------------------+
+```
 
 ---
 
-## 10. Proposed REST API
+## 09. REST API Design
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | /auth/register | Register user |
-| POST | /auth/login | Authenticate user |
-| POST | /auth/logout | Logout |
-| GET | /games | List accessible games |
-| POST | /games | Create game |
-| GET | /games/{id} | Read game state |
-| POST | /games/{id}/join | Join game |
-| POST | /games/{id}/place | Place monster |
-| POST | /games/{id}/moves | Move monster |
-| POST | /games/{id}/end-turn | End turn |
-| GET | /users/me/statistics | View statistics |
-| PATCH | /admin/users/{id}/role | Change role |
-| PATCH | /admin/users/{id}/suspension | Manage suspension |
-| POST | /admin/games/{id}/end | End game early |
+| POST | /api/auth/register | Register user |
+| POST | /api/auth/login | Authenticate user |
+| POST | /api/auth/logout | Log out |
+| GET | /api/games | View available games |
+| POST | /api/games | Create game |
+| POST | /api/games/{id}/join | Join game |
+| GET | /api/games/{id} | Retrieve game state |
+| POST | /api/games/{id}/place | Place monster |
+| POST | /api/games/{id}/move | Move monster |
+| POST | /api/games/{id}/end-turn | Finish turn |
+| GET | /api/games/{id}/history | Retrieve moves |
+| GET | /api/users/me/stats | Player statistics |
+| PATCH | /api/admin/users/{id} | Manage user |
+| POST | /api/admin/games/{id}/end | End game early |
+
+### Client-Server Communication
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant UI as JavaScript Frontend
+    participant API as REST Controller
+    participant Service as Game Service
+    participant DB as MySQL
+
+    Player->>UI: Select monster and destination
+    UI->>API: POST /api/games/id/move
+    API->>Service: Authenticate and validate move
+    Service->>DB: Retrieve game state
+    DB-->>Service: Current game data
+
+    alt Valid move
+        Service->>DB: Save state and move history
+        DB-->>Service: Transaction committed
+        Service-->>API: Updated game state
+        API-->>UI: 200 OK
+        UI-->>Player: Refresh board
+    else Invalid move
+        Service-->>API: Reject move
+        API-->>UI: 400 / 403 / 409 / 422
+        UI-->>Player: Display error message
+    end
+```
+
+The frontend retrieves updated game state through
+periodic REST API polling.
 
 ---
 
-## 11. Proposed Project Structure
+## 10. Authentication and Permissions
+
+| Feature | Free | Paid | Moderator |
+|---|---|---|---|
+| Register and login | Yes | Yes | Yes |
+| Join public game | Yes | Yes | Yes |
+| Create 2-player game | Yes | Yes | Yes |
+| Create 3–4-player game | No | Yes | Yes |
+| Private games | No | Yes | Yes |
+| Active game limit | 2 | Unlimited | Unlimited |
+| View all games | No | No | Yes |
+| Manage users | No | No | Yes |
+| End games early | No | No | Yes |
+
+All permissions and move validations must be enforced
+by the backend.
+
+Passwords will be hashed and never stored as plain text.
+
+---
+
+## 11. Proposed Additional Features
+
+- Player leaderboard.
+- Game replay using recorded move history.
+- Turn countdown timer.
+
+These features are planned and subject to design review.
+
+---
+
+## 12. Project Directory
 
 ```text
-monster-mayhem-ooad/
+monster-mayhem/
 │
 ├── frontend/
 │   ├── index.html
@@ -458,38 +461,35 @@ monster-mayhem-ooad/
 │   ├── dashboard.html
 │   ├── game.html
 │   ├── css/
-│   │   └── style.css
 │   ├── js/
-│   │   ├── api.js
-│   │   ├── auth.js
-│   │   └── game.js
 │   └── assets/
-│       └── monsters/
 │
 ├── backend/
 │   ├── pom.xml
 │   └── src/
 │       ├── main/
-│       │   ├── java/
-│       │   │   └── com/monstermayhem/
-│       │   │       ├── controller/
-│       │   │       ├── service/
-│       │   │       ├── model/
-│       │   │       ├── repository/
-│       │   │       ├── security/
-│       │   │       └── MonsterMayhemApplication.java
+│       │   ├── java/com/monstermayhem/
+│       │   │   ├── controller/
+│       │   │   ├── service/
+│       │   │   ├── repository/
+│       │   │   ├── model/
+│       │   │   ├── security/
+│       │   │   ├── dto/
+│       │   │   └── MonsterMayhemApplication.java
 │       │   └── resources/
 │       │       ├── application.properties
 │       │       └── db/migration/
 │       └── test/
 │
-├── documentation/
+├── database/
+│   └── seed-data.sql
+│
+├── docs/
 │   ├── requirements/
 │   ├── uml/
 │   ├── wireframes/
-│   ├── database/
-│   ├── test-plan/
-│   └── oral-preparation/
+│   ├── architecture/
+│   └── testing/
 │
 ├── .gitignore
 └── README.md
@@ -497,47 +497,37 @@ monster-mayhem-ooad/
 
 ---
 
-## 12. Proposed Additional Features
+## 13. Development Roadmap
 
-| Feature | Description |
-|---|---|
-| Shield Power-Up | Temporary protection from combat |
-| Bonus Movement | Special tile granting extra movement |
-| Turn Timer | Configurable time limit for each turn |
-
-These features are proposals and remain subject to
-team agreement and design validation.
+- [ ] Step 1 — Requirements and repository setup
+- [ ] Step 2 — UML diagrams and system architecture
+- [ ] Step 3 — MySQL database and ERD
+- [ ] Step 4 — Java backend and REST API
+- [ ] Step 5 — Frontend and game board
+- [ ] Step 6 — Additional features and testing
+- [ ] Step 7 — Documentation and final review
 
 ---
 
-## 13. Development Roadmap
+## 14. Development Progress
 
 ```mermaid
-flowchart TD
+flowchart LR
+    A["Requirements"] --> B["UML"]
+    B --> C["Database"]
+    C --> D["Backend"]
+    D --> E["Frontend"]
+    E --> F["Testing"]
+    F --> G["Release"]
 
-    A["STEP 01 — Requirements Analysis"]
-    B["STEP 02 — UML Design"]
-    C["STEP 03 — Database Design"]
-    D["STEP 04 — Backend Architecture"]
-    E["STEP 05 — Frontend Wireframes"]
-    F["STEP 06 — Features & Testing"]
-    G["STEP 07 — Documentation & Oral"]
-
-    A --> B --> C --> D --> E --> F --> G
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style G fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style A fill:#166534,color:#fff
+    style B fill:#334155,color:#fff
+    style C fill:#334155,color:#fff
+    style D fill:#334155,color:#fff
+    style E fill:#334155,color:#fff
+    style F fill:#334155,color:#fff
+    style G fill:#334155,color:#fff
 ```
-
-### Progress Checklist
-
-- [ ] Step 01 — Requirements and repository setup
-- [ ] Step 02 — Use case, class and sequence diagrams
-- [ ] Step 03 — Database schema and ERD
-- [ ] Step 04 — Backend and REST API design
-- [ ] Step 05 — Frontend and interface design
-- [ ] Step 06 — Additional features and test plan
-- [ ] Step 07 — Documentation and interactive oral
 
 ---
 
@@ -545,8 +535,10 @@ flowchart TD
 
 ### MONSTER MAYHEM
 
-Analyse → Design → Model → Validate → Present
+Designed with Object-Oriented Principles.
 
-**Academic Software Engineering Project — 2026**
+Built as a software engineering development project.
+
+**Java · Spring Boot · JavaScript · MySQL**
 
 </div>
