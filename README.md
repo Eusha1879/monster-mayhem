@@ -1,9 +1,5 @@
 
 <div align="center">
-
-# MONSTER MAYHEM
-
-### Mult
 # Monster Mayhem
 
 A multiplayer, turn-based strategy game where players deploy monsters, battle opponents and compete to become the last surviving player.
