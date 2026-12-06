@@ -63,7 +63,7 @@ flowchart TD
 | Layer | Technology |
 |---|---|
 | Frontend | HTML, CSS, JavaScript |
-| Backend | Java, Spring Boot |
+| Backend | Java,Python, Spring Boot |
 | Communication | REST API, JSON |
 | Database | MySQL |
 | Security | Spring Security, JWT |
