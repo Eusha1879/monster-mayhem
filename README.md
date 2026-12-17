@@ -1,6 +1,6 @@
 
 <div align="center">
- Monster Mayhem
+ Monster Mayhem Game Design full Stack
 
 A multiplayer, turn-based strategy game where players deploy monsters, battle opponents and compete to become the last surviving player.
 
@@ -58,7 +58,7 @@ flowchart TD
     class U user
 ```
 
-## Technology Stack
+## Technology Stack design pattern 
 
 | Layer | Technology |
 |---|---|
