@@ -1,74 +1,35 @@
+# Monster Mayhem | OOAD Design
 
-<div align="center">
- Monster Mayhem Game Design full Stack
+**CCT College Dublin | Object-Oriented Analysis and Design | Group Assessment (60%)**
 
-A multiplayer, turn-based strategy game where players deploy monsters, battle opponents and compete to become the last surviving player.
+Monster Mayhem is a proposed multiplayer, turn-based strategy game for two to four players. Players control Vampires, Werewolves and Ghosts on a 10 × 10 board. This repository contains the **editable design diagrams** for the coursework, not a fully implemented game.
 
-## System Architecture
+## Design files
 
-```mermaid
-flowchart TD
-    U["👤 Players"] --> F
+| Assignment section | Diagram | File |
+|---|---|---|
+| Part 3: UML Use Case Analysis | Use Case Diagram | [Use_Case_Diagram.drawio](Part-3-Use-Case/Use_Case_Diagram.drawio) |
+| Part 4: Object-Oriented UML Design | UML Class Diagram | [UML_Class_Diagram.drawio](Part-4-UML-Design/UML_Class_Diagram.drawio) |
+| Part 4 | Monster Movement Sequence | [Monster_Movement_Sequence.drawio](Part-4-UML-Design/Monster_Movement_Sequence.drawio) |
+| Part 4 | Game Creation Sequence | [Game_Creation_Sequence.drawio](Part-4-UML-Design/Game_Creation_Sequence.drawio) |
+| Part 5: Technical Architecture | Client–Server Architecture | [Client_Server_Architecture.drawio](Part-5-Technical-Architecture/Client_Server_Architecture.drawio) |
+| Part 5 | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Part-5-Technical-Architecture/MySQL_Database_ERD.drawio) |
+| Part 5 | REST API Design | [REST_API_Design.drawio](Part-5-Technical-Architecture/REST_API_Design.drawio) |
+| Part 5 | Authentication and Security | [Authentication_Security.drawio](Part-5-Technical-Architecture/Authentication_Security.drawio) |
 
-    subgraph FRONTEND["01 — Frontend"]
-        F["Web Application"]
-        F --> HTML["HTML — Structure"]
-        F --> CSS["CSS — Styling"]
-        F --> JS["JavaScript — Interaction"]
-        HTML --> UI["Game Interface"]
-        CSS --> UI
-        JS --> UI
-    end
+Each `.drawio` file can be opened and edited in [diagrams.net](https://app.diagrams.net/).
 
-    UI <-->|HTTP / JSON| API
+## Proposed system design
 
-    subgraph BACKEND["02 — Backend"]
-        API["REST API"]
-        API --> C["Java Controllers"]
-        C --> S["Spring Boot Services"]
-        S --> AUTH["Authentication & Roles"]
-        S --> GAME["Game Engine"]
-        S --> VALID["Move Validation"]
-        GAME --> BATTLE["Battle System"]
-        GAME --> TURN["Turn Management"]
-        GAME --> BOARD["Board Management"]
-        S --> R["Repository Layer"]
-    end
+- **Game design:** 10 × 10 board, 2–4 players, three monster types, round-based turns, movement and combat.
+- **Backend:** server-side move validation, role checks and an authoritative game state.
+- **Communication:** REST API requests and responses.
+- **Persistence:** a proposed MySQL schema for accounts, games, pieces, moves and statistics.
+- **Account roles:** Free, Paid and Moderator, with different permissions.
+- **Additional proposed features:** visual game replay, turn timer and private invitation codes.
 
-    R <-->|SQL / JPA| DB
+## Assessment and implementation status
 
-    subgraph DATABASE["03 — Database"]
-        DB[("MySQL Database")]
-        DB --> T1["Users"]
-        DB --> T2["Games"]
-        DB --> T3["Game Players"]
-        DB --> T4["Monster Pieces"]
-        DB --> T5["Move History"]
-        DB --> T6["Statistics"]
-    end
+These files document an **initial proposed design**. They do not prove that the REST endpoints, authentication service, MySQL migrations, seed data, tests or game implementation have been built or executed. Any required implementation evidence should be submitted separately according to the lecturer's assessment instructions.
 
-    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef user fill:#f3e8ff,stroke:#9333ea,color:#581c87
-
-    class F,HTML,CSS,JS,UI frontend
-    class API,C,S,AUTH,GAME,VALID,BATTLE,TURN,BOARD,R backend
-    class DB,T1,T2,T3,T4,T5,T6 database
-    class U user
-```
-
-## Technology Stack design pattern 
-
-| Layer | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Java,Python, Spring Boot |
-| Communication | REST API, JSON |
-| Database | MySQL |
-| Security | Spring Security, JWT |
-| System Design | UML, Mermaid |
-| Testing | JUnit, Postman |
-| Version Control | Git & GitHub |
-
-div>
+The final Word report and any academic integrity / AI-use declaration should be reviewed against the official assignment brief before Moodle submission.
