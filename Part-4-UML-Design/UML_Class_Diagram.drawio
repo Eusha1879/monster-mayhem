@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-17T00:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="monster-class-4-1" name="Figure 4.1 UML Class Diagram">
+    <mxGraphModel dx="1600" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1430" math="0" shadow="0" background="#101419">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="AuthService" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#935C25;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="95" width="275" height="133" as="geometry"/>
+        </mxCell>
+        <mxCell id="AuthService_header" value="AuthService" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#935C25;strokeColor=#935C25;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="AuthService">
+          <mxGeometry x="0" y="0" width="275" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="AuthService_divider" value="" style="rounded=0;fillColor=#935C25;strokeColor=none;opacity=75;" vertex="1" parent="AuthService">
+          <mxGeometry x="2" y="35" width="271" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="AuthService_ops" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ register()&lt;br/&gt;+ login()&lt;br/&gt;+ logout()&lt;br/&gt;+ checkPermission()&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="AuthService">
+          <mxGeometry x="2" y="38" width="271" height="93" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameService" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#A84646;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="660" y="80" width="285" height="153" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameService_header" value="GameService" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#A84646;strokeColor=#A84646;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="GameService">
+          <mxGeometry x="0" y="0" width="285" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameService_divider" value="" style="rounded=0;fillColor=#A84646;strokeColor=none;opacity=75;" vertex="1" parent="GameService">
+          <mxGeometry x="2" y="35" width="281" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameService_ops" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ createGame()&lt;br/&gt;+ placeMonster()&lt;br/&gt;+ moveMonster()&lt;br/&gt;+ resolveCombat()&lt;br/&gt;+ endTurn()&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="GameService">
+          <mxGeometry x="2" y="38" width="281" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameRepository" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#5369AF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="95" width="280" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameRepository_header" value="GameRepository" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#5369AF;strokeColor=#5369AF;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="GameRepository">
+          <mxGeometry x="0" y="0" width="280" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameRepository_divider" value="" style="rounded=0;fillColor=#5369AF;strokeColor=none;opacity=75;" vertex="1" parent="GameRepository">
+          <mxGeometry x="2" y="35" width="276" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="GameRepository_ops" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ loadGame()&lt;br/&gt;+ saveGame()&lt;br/&gt;+ saveMove()&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="GameRepository">
+          <mxGeometry x="2" y="38" width="276" height="73" as="geometry"/>
+        </mxCell>
+        <mxCell id="User" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#884E9D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="455" width="275" height="133" as="geometry"/>
+        </mxCell>
+        <mxCell id="User_header" value="User" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#884E9D;strokeColor=#884E9D;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="User">
+          <mxGeometry x="0" y="0" width="275" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="User_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int userId&lt;br/&gt;+ String username&lt;br/&gt;- String passwordHash&lt;br/&gt;+ UserRole role&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="User">
+          <mxGeometry x="2" y="38" width="271" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="Game" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#13866D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="760" y="445" width="300" height="231" as="geometry"/>
+        </mxCell>
+        <mxCell id="Game_header" value="Game" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#13866D;strokeColor=#13866D;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="Game">
+          <mxGeometry x="0" y="0" width="300" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="Game_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int gameId&lt;br/&gt;+ String status&lt;br/&gt;+ int roundNumber&lt;br/&gt;+ int currentPlayerId&lt;br/&gt;+ int winnerId&lt;br/&gt;+ List turnOrder&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Game">
+          <mxGeometry x="2" y="38" width="296" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="Game_divider" value="" style="rounded=0;fillColor=#13866D;strokeColor=none;opacity=75;" vertex="1" parent="Game">
+          <mxGeometry x="2" y="173" width="296" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="Game_ops" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ startGame()&lt;br/&gt;+ endGame()&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Game">
+          <mxGeometry x="2" y="176" width="296" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="Board" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#196F78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="495" width="270" height="151" as="geometry"/>
+        </mxCell>
+        <mxCell id="Board_header" value="Board" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#196F78;strokeColor=#196F78;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="Board">
+          <mxGeometry x="0" y="0" width="270" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="Board_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int width = 10&lt;br/&gt;+ int height = 10&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Board">
+          <mxGeometry x="2" y="38" width="266" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="Board_divider" value="" style="rounded=0;fillColor=#196F78;strokeColor=none;opacity=75;" vertex="1" parent="Board">
+          <mxGeometry x="2" y="93" width="266" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="Board_ops" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ isInsideBoard()&lt;br/&gt;+ isPathClear()&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Board">
+          <mxGeometry x="2" y="96" width="266" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="UserRole" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#276B8B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="770" width="250" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="UserRole_header" value="«enumeration» UserRole" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#276B8B;strokeColor=#276B8B;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="UserRole">
+          <mxGeometry x="0" y="0" width="250" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="UserRole_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;FREE&lt;br/&gt;PAID&lt;br/&gt;MODERATOR&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="UserRole">
+          <mxGeometry x="2" y="38" width="246" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="PlayerStatistics" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#46882A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="380" y="790" width="265" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="PlayerStatistics_header" value="PlayerStatistics" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#46882A;strokeColor=#46882A;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="PlayerStatistics">
+          <mxGeometry x="0" y="0" width="265" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="PlayerStatistics_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int gamesPlayed&lt;br/&gt;+ int wins&lt;br/&gt;+ int losses&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="PlayerStatistics">
+          <mxGeometry x="2" y="38" width="261" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="GamePlayer" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#A55C22;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="720" y="830" width="295" height="133" as="geometry"/>
+        </mxCell>
+        <mxCell id="GamePlayer_header" value="GamePlayer" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#A55C22;strokeColor=#A55C22;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="GamePlayer">
+          <mxGeometry x="0" y="0" width="295" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="GamePlayer_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int gamePlayerId&lt;br/&gt;+ String boardEdge&lt;br/&gt;+ int monstersLost&lt;br/&gt;+ boolean eliminated&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="GamePlayer">
+          <mxGeometry x="2" y="38" width="291" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="Move" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#66539E;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="850" width="265" height="173" as="geometry"/>
+        </mxCell>
+        <mxCell id="Move_header" value="Move" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#66539E;strokeColor=#66539E;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="Move">
+          <mxGeometry x="0" y="0" width="265" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="Move_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int moveId&lt;br/&gt;+ int fromX&lt;br/&gt;+ int fromY&lt;br/&gt;+ int toX&lt;br/&gt;+ int toY&lt;br/&gt;+ String result&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Move">
+          <mxGeometry x="2" y="38" width="261" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="Monster" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#237E39;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1150" width="290" height="153" as="geometry"/>
+        </mxCell>
+        <mxCell id="Monster_header" value="Monster" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#237E39;strokeColor=#237E39;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="Monster">
+          <mxGeometry x="0" y="0" width="290" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="Monster_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;+ int monsterId&lt;br/&gt;+ MonsterType monsterType&lt;br/&gt;+ int x&lt;br/&gt;+ int y&lt;br/&gt;+ boolean canMove&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="Monster">
+          <mxGeometry x="2" y="38" width="286" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="MonsterType" value="" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#162027;strokeColor=#925353;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1170" width="280" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="MonsterType_header" value="«enumeration» MonsterType" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;glass=0;fillColor=#925353;strokeColor=#925353;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="MonsterType">
+          <mxGeometry x="0" y="0" width="280" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="MonsterType_attrs" value="&lt;div style=&quot;font-family:Consolas,monospace;line-height:1.55&quot;&gt;VAMPIRE&lt;br/&gt;WEREWOLF&lt;br/&gt;GHOST&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#F0F5F8;fontSize=13;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=3;" vertex="1" parent="MonsterType">
+          <mxGeometry x="2" y="38" width="276" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="MONSTER MAYHEM  |  UML CLASS DIAGRAM" style="text;html=1;align=center;verticalAlign=middle;fontColor=#FFFFFF;fontSize=26;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="375" y="5" width="870" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_auth_user" value="authenticates" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#E1BE75;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="AuthService" target="User">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_manage" value="manages" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#DDB6B6;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="GameService" target="Game">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_repo" value="uses" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#DDB6B6;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="GameService" target="GameRepository">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_repo_game" value="persists" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#AFC6F8;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="GameRepository" target="Game">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_service_board" value="validates" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#DDB6B6;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="GameService" target="Board">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_role" value="role" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#A8C4E1;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=none;startArrow=none;" edge="1" parent="1" source="User" target="UserRole">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_stats" value="1 to 1   has" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#A8C4E1;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="User" target="PlayerStatistics">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_participates" value="1 to 0..*   participates" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#A8C4E1;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=none;startArrow=none;" edge="1" parent="1" source="User" target="GamePlayer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_players" value="0..4 participants" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#BDE3D5;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="Game" target="GamePlayer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_moves" value="0..* moves" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#BDE3D5;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="Game" target="Move">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_board" value="1 board" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#BDE3D5;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="Game" target="Board">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_player_monsters" value="1 to 0..*   controls" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#AAD7B2;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=none;startArrow=none;" edge="1" parent="1" source="GamePlayer" target="Monster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_monster_type" value="monster type" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;strokeColor=#AAD7B2;strokeWidth=2;fontColor=#F5F5F5;fontSize=12;labelBackgroundColor=#101419;endArrow=none;startArrow=none;" edge="1" parent="1" source="Monster" target="MonsterType">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
