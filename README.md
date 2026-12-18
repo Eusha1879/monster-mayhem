@@ -7,12 +7,12 @@ Monster Mayhem is a proposed multiplayer, turn-based strategy game for two to fo
 |---|---|---|
 | UML Use Case Analysis and Design | Use Case Diagram | [Use_Case_Diagram.drawio](UML-Use-Case-Analysis-and-Design/Use_Case_Diagram.drawio) |
 | Object-Oriented UML Design | UML Class Diagram | [UML_Class_Diagram.drawio](Object-Oriented-UML-Design/UML_Class_Diagram.drawio) |
-|  | Monster Movement Sequence | [Monster_Movement_Sequence.drawio](Part-4-UML-Design/Monster_Movement_Sequence.drawio) |
-|  | Game Creation Sequence | [Game_Creation_Sequence.drawio](Part-4-UML-Design/Game_Creation_Sequence.drawio) |
+|  | Monster Movement Sequence | [Monster_Movement_Sequence.drawio](Object-Oriented-UML-Design/Monster_Movement_Sequence.drawio) |
+|  | Game Creation Sequence | [Game_Creation_Sequence.drawio](Object-Oriented-UML-Design/Game_Creation_Sequence.drawio) |
 | Technical Architecture and System Design | Client–Server Architecture | [Client_Server_Architecture.drawio](Technical-Architecture-and-System-Design/Client_Server_Architecture.drawio) |
-|  | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Part-5-Technical-Architecture/MySQL_Database_ERD.drawio) |
-|  | REST API Design | [REST_API_Design.drawio](Part-5-Technical-Architecture/REST_API_Design.drawio) |
-|  | Authentication and Security | [Authentication_Security.drawio](Part-5-Technical-Architecture/Authentication_Security.drawio) |
+|  | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Technical-Architecture-and-System-Design/MySQL_Database_ERD.drawio) |
+|  | REST API Design | [REST_API_Design.drawio](Technical-Architecture-and-System-Design/REST_API_Design.drawio) |
+|  | Authentication and Security | [Authentication_Security.drawio](Technical-Architecture-and-System-Design/Authentication_Security.drawio) |
 
 Each `.drawio` file can be opened and edited in [diagrams.net](https://app.diagrams.net/).
 
