@@ -5,12 +5,12 @@ Monster Mayhem is a proposed multiplayer, turn-based strategy game for two to fo
 
 | Assignment section | Diagram | File |
 |---|---|---|
-| Part 3: UML Use Case Analysis | Use Case Diagram | [Use_Case_Diagram.drawio](Part-3-Use-Case/Use_Case_Diagram.drawio) |
-| Part 4: Object-Oriented UML Design | UML Class Diagram | [UML_Class_Diagram.drawio](Part-4-UML-Design/UML_Class_Diagram.drawio) |
+| UML Use Case Analysis and Design | Use Case Diagram | [Use_Case_Diagram.drawio](UML-Use-Case-Analysis-and-Design/Use_Case_Diagram.drawio) |
+| Object-Oriented UML Design | UML Class Diagram | [UML_Class_Diagram.drawio](Object-Oriented-UML-Design/UML_Class_Diagram.drawio) |
 |  | Monster Movement Sequence | [Monster_Movement_Sequence.drawio](Part-4-UML-Design/Monster_Movement_Sequence.drawio) |
 |  | Game Creation Sequence | [Game_Creation_Sequence.drawio](Part-4-UML-Design/Game_Creation_Sequence.drawio) |
-| Part 5: Technical Architecture | Client–Server Architecture | [Client_Server_Architecture.drawio](Part-5-Technical-Architecture/Client_Server_Architecture.drawio) |
-| Part 5 | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Part-5-Technical-Architecture/MySQL_Database_ERD.drawio) |
+| Technical Architecture and System Design | Client–Server Architecture | [Client_Server_Architecture.drawio](Technical-Architecture-and-System-Design/Client_Server_Architecture.drawio) |
+|  | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Part-5-Technical-Architecture/MySQL_Database_ERD.drawio) |
 |  | REST API Design | [REST_API_Design.drawio](Part-5-Technical-Architecture/REST_API_Design.drawio) |
 |  | Authentication and Security | [Authentication_Security.drawio](Part-5-Technical-Architecture/Authentication_Security.drawio) |
 
