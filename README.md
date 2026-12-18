@@ -11,8 +11,8 @@ Monster Mayhem is a proposed multiplayer, turn-based strategy game for two to fo
 |  | Game Creation Sequence | [Game_Creation_Sequence.drawio](Part-4-UML-Design/Game_Creation_Sequence.drawio) |
 | Part 5: Technical Architecture | Client–Server Architecture | [Client_Server_Architecture.drawio](Part-5-Technical-Architecture/Client_Server_Architecture.drawio) |
 | Part 5 | MySQL Database ER Diagram | [MySQL_Database_ERD.drawio](Part-5-Technical-Architecture/MySQL_Database_ERD.drawio) |
-| Part 5 | REST API Design | [REST_API_Design.drawio](Part-5-Technical-Architecture/REST_API_Design.drawio) |
-| Part 5 | Authentication and Security | [Authentication_Security.drawio](Part-5-Technical-Architecture/Authentication_Security.drawio) |
+|  | REST API Design | [REST_API_Design.drawio](Part-5-Technical-Architecture/REST_API_Design.drawio) |
+|  | Authentication and Security | [Authentication_Security.drawio](Part-5-Technical-Architecture/Authentication_Security.drawio) |
 
 Each `.drawio` file can be opened and edited in [diagrams.net](https://app.diagrams.net/).
 
@@ -25,8 +25,5 @@ Each `.drawio` file can be opened and edited in [diagrams.net](https://app.diagr
 - **Account roles:** Free, Paid and Moderator, with different permissions.
 - **Additional proposed features:** visual game replay, turn timer and private invitation codes.
 
-## Assessment and implementation status
 
-These files document an **initial proposed design**. They do not prove that the REST endpoints, authentication service, MySQL migrations, seed data, tests or game implementation have been built or executed. Any required implementation evidence should be submitted separately according to the lecturer's assessment instructions.
 
-The final Word report and any academic integrity / AI-use declaration should be reviewed against the official assignment brief before Moodle submission.
